@@ -7,3 +7,9 @@ export function parseLine(line) {
   return { timestamp, severity, component, message };
 }
 
+export function scan(text) {
+  const lines = text.split(/\r?\n/).filter(line => line.trim());
+  const records = lines.map(parseLine).filter(Boolean);
+  return { records, rejected: lines.length - records.length };
+}
+
