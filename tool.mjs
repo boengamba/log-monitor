@@ -13,3 +13,12 @@ export function scan(text) {
   return { records, rejected: lines.length - records.length };
 }
 
+export function counts(records) {
+  const totals = new Map();
+  for (const { severity, component } of records) {
+    const key = severity + ' ' + component;
+    totals.set(key, (totals.get(key) || 0) + 1);
+  }
+  return Object.fromEntries([...totals].sort(([a], [b]) => a.localeCompare(b)));
+}
+
