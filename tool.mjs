@@ -1,3 +1,4 @@
+import { pathToFileURL } from 'node:url';
 import { readFileSync } from 'node:fs';
 
 export function parseLine(line) {
@@ -22,3 +23,7 @@ export function counts(records) {
   return Object.fromEntries([...totals].sort(([a], [b]) => a.localeCompare(b)));
 }
 
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const { records, rejected } = scan(readFileSync(process.argv[2], 'utf8'));
+  console.log(JSON.stringify({ counts: counts(records), rejected }, null, 2));
+}
