@@ -1,0 +1,4 @@
+2024-05-05T05:01:00Z INFO worker loaded fixture
+2024-05-05T05:02:00Z WARN worker read returned slowly
+2024-05-05T05:03:00Z ERROR observer read mismatch
+partial record
